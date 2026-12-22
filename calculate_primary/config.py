@@ -8,6 +8,7 @@ from uuid import UUID
 import structlog
 from fastramqpi.config import Settings as FastRAMQPISettings
 from pydantic import BaseSettings
+from pydantic import NonNegativeInt
 from pydantic import PositiveInt
 from pydantic import root_validator
 
@@ -31,7 +32,7 @@ class Settings(BaseSettings):
 
     # Wait delay_event seconds before processing events to help avoid race conditions
     # between integrations (see motivation on https://redmine.magenta.dk/issues/61815)
-    delay_event: PositiveInt = 10
+    delay_event: NonNegativeInt = 10
 
     # Deprecated name for delay_event, from back when events were delivered over
     # AMQP. Kept so existing deployments do not silently fall back to the
